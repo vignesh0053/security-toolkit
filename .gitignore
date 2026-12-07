@@ -12,3 +12,25 @@ venv/
 build/
 dist/
 *.egg-info/
+
+# Assessment databases and journal files
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Local evidence, client inputs and recovery artifacts
+/assessment-artifacts/
+/client-config/
+/backups/
+.security-toolkit-*.tmp
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite.bak
+*.sqlite3.bak
+*.db.bak
+
+# Python 3.12 virtual environment
+/.venv312/
