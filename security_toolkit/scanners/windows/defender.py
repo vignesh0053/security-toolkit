@@ -95,7 +95,10 @@ def assess_service_status(observation: Observation) -> Finding:
         status = FindingStatus.UNKNOWN
 
     summary = f"Microsoft Defender Antivirus service state is {state.replace('_', ' ')}."
-    return Finding(CHECK_ID, "windows", status, FindingKind.CONTROL_CHECK, summary, observation)
+    return Finding(
+        CHECK_ID, "windows", status, FindingKind.CONTROL_CHECK, summary, observation,
+        limitation="Service state alone cannot establish effective antivirus protection.",
+    )
 
 
 class DefenderScanner:

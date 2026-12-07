@@ -2,11 +2,11 @@
 
 from typing import Protocol
 
-from ..core.models import Finding
+from ..core.models import Finding, ScannerOutput
 
 
 class Scanner(Protocol):
     @property
     def scanner_id(self) -> str: ...
 
-    def scan(self) -> list[Finding]: ...
+    def scan(self) -> list[Finding] | ScannerOutput: ...
